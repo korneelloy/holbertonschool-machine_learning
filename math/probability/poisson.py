@@ -19,3 +19,22 @@ class Poisson:
         else:
             self.data = data
             self.lambtha = sum(data) / len(data)
+
+    def pmf(self, k):
+        """Calculates the value of the PMF for a given number of successes"""
+        k = int(k)
+
+        if k < 0:
+            return 0
+
+        poids = 1
+        factoriel = 1
+
+        for i in range(1, k + 1):
+            poids = self.lambtha * poids
+            factoriel = factoriel * i
+
+        e = 2.7182818285
+        normalizer = e ** (-self.lambtha)
+
+        return ((poids * normalizer) / factoriel)
