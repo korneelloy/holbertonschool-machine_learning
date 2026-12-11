@@ -39,3 +39,31 @@ class Binomial:
 
             self.n = round(mean / p)
             self.p = mean/self.n
+
+    def pmf(self, k):
+        """
+        Calculates the value of the PMF for a given number of "successes"
+        k is the number of "successes"
+        If k is not an integer, convert it to an integer
+        If k is out of range, return 0
+        Returns the PMF value for k
+        """
+        k = int(k)
+
+        if k < 0 or k > self.n:
+            return 0
+
+        trials_factoriel = factorial(self.n)
+        successes_factoriel = factorial(k)
+        result_factoriel = factorial(self.n - k)
+
+        return (((trials_factoriel) / (successes_factoriel * result_factoriel))
+                * self.p ** k * (1-self.p)**(self.n-k))
+
+
+def factorial(m):
+    """calcul en renvoie le factoriel de m"""
+    result = 1
+    for i in range(1, m + 1):
+        result *= i
+    return (result)
