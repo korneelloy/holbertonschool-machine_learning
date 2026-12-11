@@ -35,3 +35,18 @@ class Normal:
                 sum_ecart_au_carre += ecart * ecart
             variance = sum_ecart_au_carre / len(data)
             self.stddev = variance ** 0.5
+
+    def z_score(self, x):
+        """
+        Calculates the z-score of a given x-value
+        """
+        ecart_value = x - self.mean
+        ecart_stddev = ecart_value / self.stddev
+        return (ecart_stddev)
+
+    def x_value(self, z):
+        """
+        Calculates the x-value of a given z-score
+        """
+        value = self.mean + (self.stddev * z)
+        return (value)
