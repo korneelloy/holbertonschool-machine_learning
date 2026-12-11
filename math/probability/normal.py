@@ -50,3 +50,14 @@ class Normal:
         """
         value = self.mean + (self.stddev * z)
         return (value)
+
+    def pdf(self, x):
+        """Calculates the value of the PDF for a given x-value"""
+        z_score = self.z_score(x)
+        π = 3.1415926536
+        e = 2.7182818285
+
+        exponent = - z_score * z_score / 2
+        shape = e ** exponent
+        coefficient = 1 / (self.stddev * (2*π)**0.5)
+        return (coefficient * shape)
