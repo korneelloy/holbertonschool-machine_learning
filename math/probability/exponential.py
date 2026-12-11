@@ -41,3 +41,19 @@ class Exponential:
         normalizer = e ** (-self.lambtha * x)
 
         return (self.lambtha * normalizer)
+
+    def cdf(self, x):
+        """
+        Calculates the value of the CDF for a given time period
+        x is the time period
+        repond a la question: "quelle est la probabilité qu'au bout de X temps
+        au moins un évenement soit arrivé?"
+        """
+        if x < 0:
+            return (0)
+
+        e = 2.7182818285
+
+        negative_probability = e ** (-self.lambtha * x)
+
+        return (1-negative_probability)
