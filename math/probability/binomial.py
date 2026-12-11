@@ -12,16 +12,6 @@ class Binomial:
         data is a list of the data to be used to estimate the distribution
         n is the number of Bernoulli trials
         p is the probability of a "success"
-
-        Saves n as an integer and p as a float
-
-
-        If data is given:
-        Calculate n and p from data
-        Round n to the nearest integer (rounded, not casting! The difference is important: int(3.7) is not the same as round(3.7))
-        Hint 1: Calculate p first and then calculate n. Then recalculate p. Think about why you would want to do it this way?
-        Hint 2: Method of Moments
-
         """
         if data is None:
             if n <= 0:
