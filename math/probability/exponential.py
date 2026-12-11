@@ -11,6 +11,7 @@ class Exponential:
     def __init__(self, data=None, lambtha=1.):
         """
         data is a list of the data to be used to estimate the distribution
+        des temps d'attente
         lambtha is the expected number of occurences in a given time frame
         """
         if data is None:
@@ -25,3 +26,18 @@ class Exponential:
         else:
             self.data = data
             self.lambtha = len(data) / sum(data)
+
+    def pdf(self, x):
+        """
+        Calculates the value of the PDF for a given time period
+        repond à la question: "À quel point est-ce probable que le
+        prochain événement arrive au bout de x ?"
+        x is the time period
+        """
+        if x < 0:
+            return (0)
+
+        e = 2.7182818285
+        normalizer = e ** (-self.lambtha * x)
+
+        return (self.lambtha * normalizer)
