@@ -3,7 +3,10 @@
 
 
 class Poisson:
-    """Poisson Class represents a poisson distribution:"""
+    """
+    Poisson Class represents a poisson distribution
+    Modélise le nombre d'événements sur une durée donnée
+    """
 
     def __init__(self, data=None, lambtha=1.):
         """
