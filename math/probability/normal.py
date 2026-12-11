@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Class Normal representing a normal distribution"""
+
+
+class Normal:
+    """
+    Class Normal representing a normal distribution:
+    """
+
+    def __init__(self, data=None, mean=0., stddev=1.):
+        """
+        data is a list of the data to be used to estimate the distribution
+        mean is the mean of the distribution
+        stddev is the standard deviation of the distribution
+        si pas de data: on utilise mean et stddev(0 et 1 par défaut)
+        si data: mean et stddev calculés
+        """
+        if data is None:
+            if stddev <= 0:
+                raise ValueError("stddev must be a positive value")
+            else:
+                self.stddev = stddev / 1
+                self.mean = mean / 1
+
+        elif not isinstance(data, list):
+            raise TypeError("data must be a list")
+        elif len(data) < 2:
+            raise ValueError("data must contain multiple values")
+        else:
+            self.data = data
+            self.mean = sum(data) / len(data)
+            sum_ecart_au_carre = 0
+            for el in data:
+                ecart = el - self.mean
+                sum_ecart_au_carre += ecart * ecart
+            variance = sum_ecart_au_carre / len(data)
+            self.stddev = variance ** 0.5
