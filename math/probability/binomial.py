@@ -60,6 +60,23 @@ class Binomial:
         return (((trials_factoriel) / (successes_factoriel * result_factoriel))
                 * self.p ** k * (1-self.p)**(self.n-k))
 
+    def cdf(self, k):
+        """
+        Calculates the value of the CDF for a given number of "successes"
+        k is the number of "successes"
+        """
+        k = int(k)
+
+        if k < 0 or k > self.n:
+            return 0
+
+        probability = 0
+
+        for i in range(k + 1):
+            probability += self.pmf(i)
+
+        return (probability)
+
 
 def factorial(m):
     """calcul en renvoie le factoriel de m"""
